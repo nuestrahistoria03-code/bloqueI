@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestra Alianza - Bitácora de Amor</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Great+Vibes&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --rose-500: #f43f5e;
+            --paper-line: #cbd5e1;
+            /* Interlineado adaptable */
+            --line-height: clamp(2.8rem, 7vh, 4.2rem); 
+        }
+
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: #f3efe9;
+            color: #334155;
+            overflow: hidden;
+            height: 100vh;
+            margin: 0;
+            touch-action: manipulation;
+        }
+
+        /* Papel Rayado Proporcional */
+        .page-paper {
+            background-color: #fdfaf6;
+            background-image: 
+                linear-gradient(90deg, transparent 49px, #fecaca 49px, #fecaca 50px, transparent 51px),
+                linear-gradient(var(--paper-line) .1em, transparent .1em);
+            background-size: 100% 100%, 100% var(--line-height);
+            box-shadow: 0 40px 100px -20px rgba(0,0,0,0.15), inset 0 0 100px rgba(0,0,0,0.02);
+            transition: all 0.4s ease;
+        }
+
+        /* Letra Cursiva GIGANTE y Adaptable */
+        .handwritten-text { 
+            font-family: 'Kalam', cursive; 
+            color: #1e3a8a; 
+            line-height: var(--line-height); 
+            font-size: clamp(1.4rem, 3.5vh, 2.8rem); 
+            text-align: left;
+            padding-left: 10px;
+            margin-top: 0.2rem;
+            word-wrap: break-word;
+        }
+
+        .signature-font { font-family: 'Great Vibes', cursive; color: #be123c; }
+        .playfair { font-family: 'Playfair Display', serif; }
+
+        /* Animación Decoraciones */
+        @keyframes floatUp { 
+            0% { transform: translateY(0) rotate(0); opacity: 0; }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .decoration {
+            position: fixed;
+            bottom: -50px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.2;
+            animation: floatUp 15s linear forwards;
+        }
+
+        /* Esquema "Flor de Pilares" Responsive */
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            width: 100%;
+            max-width: 600px;
+            margin: 1.5rem auto;
+        }
+
+        .pillar-card {
+            background: white;
+            padding: 1.5rem 1rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 3px solid #eee;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            font-style: italic;
+        }
+
+        .p-escuchar { border-color: #38bdf8; color: #0369a1; background: #f0f9ff; }
+        .p-reconocimiento { border-color: #facc15; color: #854d0e; background: #fefce8; }
+        .p-ganar { border-color: #f87171; color: #991b1b; background: #fef2f2; }
+        .p-confianza { border-color: #4ade80; color: #166534; background: #f0fdf4; }
+
+        .pillar-core {
+            grid-column: span 2;
+            background: #f97316;
+            color: white;
+            padding: 1rem;
+            border-radius: 100px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.3);
+        }
+
+        /* Scroll personalizado */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #fecdd3; border-radius: 10px; }
+
+        .footer-nav {
+            background-color: #0f172a;
+            border-top: 1px solid #1e293b;
+        }
+
+        @media (max-width: 640px) {
+            .page-paper { 
+                border-x-width: 8px; 
+                background-image: linear-gradient(var(--paper-line) .1em, transparent .1em);
+                background-size: 100% var(--line-height);
+            }
+            .handwritten-text { padding-left: 0; font-size: 1.3rem; line-height: clamp(2.8rem, 6vh, 3.5rem); }
+            .pillar-grid { gap: 0.5rem; }
+            .pillar-card { padding: 1rem 0.5rem; }
+            .pillar-card span { font-size: 1rem; }
+            .pillar-core { font-size: 0.75rem; padding: 0.75rem; }
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+
+    <div id="decoration-layer"></div>
+
+    <!-- Menú Sidebar Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-[100] hidden opacity-0 transition-opacity duration-300">
+        <div id="sidebar-content" class="absolute left-0 top-0 h-full w-72 bg-white shadow-2xl -translate-x-full transition-transform duration-500 flex flex-col">
+            <div class="p-6 border-b border-stone-100 flex justify-between items-center bg-stone-50">
+                <h2 class="text-xl font-bold text-slate-800 flex items-center gap-2 italic"><i data-lucide="book-heart"></i> Bitácora</h2>
+                <button onclick="toggleSidebar()" class="p-2 hover:bg-white rounded-full text-stone-400"><i data-lucide="x"></i></button>
+            </div>
+            <nav id="encounter-list" class="flex-grow overflow-y-auto p-4 space-y-3 custom-scroll"></nav>
+        </div>
+    </div>
+
+    <!-- Botón Menú -->
+    <button onclick="toggleSidebar()" class="fixed top-4 left-4 p-3 bg-white/90 backdrop-blur shadow-lg rounded-full text-rose-500 hover:text-rose-700 z-[90] transition-all border border-stone-100">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+    </button>
+
+    <!-- El Libro -->
+    <main class="flex-grow flex items-center justify-center p-1 sm:p-4 lg:p-10 relative z-10 overflow-hidden">
+        <div id="book-surface" class="w-full max-w-6xl h-full page-paper rounded-sm flex flex-col overflow-hidden border-x-[10px] sm:border-x-[20px] border-stone-900 relative shadow-2xl">
+            
+            <div id="page-content" class="flex-grow flex flex-col overflow-hidden"></div>
+            
+            <!-- Navegación Inferior -->
+            <footer id="footer-nav" class="footer-nav h-16 sm:h-20 lg:h-24 flex items-center justify-between px-4 sm:px-10 text-white hidden">
+                <button onclick="prevPage()" class="flex items-center gap-2 px-4 py-2 rounded-full border border-slate-700 text-slate-400 hover:text-white transition-all font-bold text-[9px] sm:text-[11px] uppercase tracking-widest">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i> <span class="hidden sm:inline">Atrás</span>
+                </button>
+                <div id="page-dots" class="hidden md:flex gap-3"></div>
+                <button onclick="nextPage()" class="flex items-center gap-2 px-6 py-2 sm:px-10 rounded-full bg-rose-600 text-white hover:bg-rose-500 transition-all font-bold text-[9px] sm:text-[11px] uppercase tracking-widest shadow-2xl">
+                    <span id="next-label">Siguiente</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </footer>
+        </div>
+    </main>
+
+    <script>
+        const encounters = [
+            {
+                id: 1, title: "Nuestra Libertad Compartida", icon: "wind",
+                pages: [
+                    { m: "1. Disponer", q: "Invocación inicial", a: "Iniciamos invocando al Espíritu Santo: 'Ven Espíritu Santo, llena los corazones de tus fieles y enciende en ellos el fuego de tu amor'. Pedimos la gracia de pensar siempre en el bienestar del otro, uniendo nuestras voluntades en una sola libertad guiada por Dios para este camino que hoy emprendemos juntos con esperanza y fe profunda para construir nuestro futuro." },
+                    { m: "2. Presentar", q: "¿Qué es la libertad?", a: "Nuestra libertad es la capacidad de elegir a conciencia el bien del 'nosotros'. No es hacer lo que uno quiera de forma individual, sino poseernos a nosotros mismos para poder entregarnos mutuamente sin miedos, heridas o dependencias emocionales que nos limiten en nuestro crecimiento. La libertad es el fundamento de nuestro compromiso voluntario." },
+                    { m: "3. Evocar", q: "Reflexión del Video", a: "Comprendemos que la libertad comienza de adentro hacia afuera. Una relación sana se construye cuando ambos somos libres para elegirnos cada día con alegría, sabiendo que las circunstancias no nos definen, sino nuestra actitud ante ellas. ¡Nadie da de lo que no tiene, y nosotros decidimos darnos nuestro mejor 'nosotros' en plenitud!" },
+                    { m: "4. Profundizar", q: "Pensamiento Proactivo", a: "Aprendimos que ser proactivos significa Pausar, Pensar, Orar, Reflexionar y Decir, siempre consultando al corazón del otro antes de actuar. Nuestros pensamientos ahora viajan en la misma dirección, construyendo una paz que nace de la decisión consciente y no de la reacción impulsiva ante las dificultades cotidianas." },
+                    { m: "5. Generalizar", q: "Personalidad Unificada", a: "Ya no culpo a mi pareja por mis reacciones individuales. Reconozco mis límites personales para que juntos podamos superarlos como equipo. Decidimos sanar por nuestro amor, construyendo una paz emocional que nos pertenece a ambos y que protege la integridad de nuestro hogar futuro bajo el respeto mutuo." },
+                    { m: "6. Concluir", q: "Nuestro Gran Compromiso", a: "Nos comprometemos a trabajar nuestras heridas individuales para que nuestra vida de pareja sea plena, saludable y trascendente. Elegimos la libertad de amarnos con responsabilidad, entrega total y un respeto profundo por la historia única que cada uno aporta a esta unión sagrada." }
+                ]
+            },
+            {
+                id: 2, title: "Nuestro Sentido de Vida", icon: "compass",
+                pages: [
+                    { m: "1. Disponer", q: "Nuestras Expectativas", a: "Esperamos despertar dentro de 20 años y que seamos los mismos cómplices de hoy. Queremos un refugio donde ser vulnerables sin miedo, donde cada pensamiento sobre el futuro nos incluya a ambos, compartiendo desde el café de la mañana hasta los sueños más grandes que Dios ponga en nuestro camino bendecido por Su mano." },
+                    { m: "2. Presentar", q: "La Trenza de Tres Hilos", a: "Al casarnos por la iglesia, invitamos a Dios a ser el tercer hilo que une nuestros pensamientos y acciones. Nuestro hogar no es simplemente un sitio físico, es la unión bendecida de nuestras almas; porque el amor humano necesita raíces divinas para florecer siempre ante las pruebas del tiempo." },
+                    { m: "3. Evocar", q: "Miedos y Fortalezas", a: "¿Seremos suficientes para nuestros sueños? Sí, porque ya no pensamos solos. El miedo se vuelve fuerza cuando decimos: 'Caminemos juntos', confiando en que nuestros pensamientos y voluntades están alineados bajo la bendición protectora de Dios que nos llamó a estar juntos." },
+                    { m: "4. Profundizar", q: "Símbolo de los Zapatos", a: "Elegimos caminar juntos. No importa si el camino es de lodo o piedras, lo importante es que nuestros pasos suenen al unísono. He dejado mi equipaje individual y he vaciado mis bolsillos para llenarlos de nuestro futuro compartido, sin máscaras, sin defensas y con el corazón abierto." },
+                    { m: "5. Generalizar", q: "¿Por qué nos elegimos?", a: "Porque juntos somos la aventura más hermosa de la existencia. En tus ojos encontré mi hogar y en mi mente siempre estás tú. Nos casamos para ser aliados eternos en cada pensamiento, palabra y acción, diciéndole al mundo con orgullo que somos uno solo para siempre." },
+                    { m: "6. Concluir", q: "Nuestra Misión", a: "Amarnos como Cristo ama a la iglesia con entrega, con alegría, con fidelidad absoluta incluso en momentos difíciles. Ser una pareja que piense en plural, dejando un rastro de esperanza y testimonio vivo de que el amor verdadero se construye de a dos." }
+                ]
+            },
+            {
+                id: 3, title: "Nuestro Plan de Vida", icon: "clock",
+                pages: [
+                    { m: "1. Disponer", q: "Prioridades del 'Nosotros'", a: "Damos prioridad a lo que nos une como equipo. Nuestros pensamientos ya no se dividen en 'mi tiempo', sino que se enfocan en 'nuestro tiempo'. Cuidamos sueños comunes y nos acompañamos tanto en el cansancio como en la felicidad, haciendo de nuestra relación el centro." },
+                    { m: "2. Presentar", q: "Nuestras Zonas de Vida", a: "Salimos de la zona de confort de callar pensamientos por miedo a dañar el momento, para entrar en la zona mágica de compartirlo todo. Aprender a pedir ayuda al otro es reconocer que unidos somos una fuerza invencible que puede conquistar cualquier meta." },
+                    { m: "3. Evocar", q: "La Fusión del Alma", a: "Perdemos la zona del 'YO PRIMERO'. El matrimonio es la fusión de dos almas en un solo proyecto de vida bendecido. Cada decisión importante ahora nace de nuestro bienestar mutuo y de la búsqueda constante de lo que es mejor para nuestra unión." },
+                    { m: "4. Profundizar", q: "Capas de Tiempo", a: "Tu tiempo individual nos enriquece, pero nuestro tiempo nos define como hogar. Planeamos el futuro poniendo a Dios primero ante las tormentas, sabiendo que pensar en pareja nos da la calma necesaria para superar cualquier obstáculo." },
+                    { m: "5. Generalizar", q: "Lo que nos Enorgullece", a: "Delegamos confianza y no control. Protegemos nuestro tiempo sagrado de las distracciones externas. Aunque a veces cargamos preocupaciones por protegernos el uno al otro, sabemos que lo más importante es que estamos juntos en la misma barca." },
+                    { m: "6. Concluir", q: "Nuestros Compromisos", a: "Caminar sin rumbo y sin celular semanalmente para reconectar de verdad. Cocinar juntos cosas nuevas sin seguir recetas. Buscar tiempo semanal para agradecer lo que amamos del otro, unificando nuestros anhelos y metas." }
+                ]
+            },
+            {
+                id: 4, title: "La Comprensión del Alma", icon: "message-circle",
+                pages: [
+                    { m: "1. Disponer", q: "Sentirnos Comprendidos", a: "Comprender es una elección del alma. Sentimos paz cuando un abrazo basta porque nuestros pensamientos ya se han comunicado en la intimidad del silencio. Somos un solo sentir que no necesita siempre de palabras para entenderse profundamente." },
+                    { m: "2. Presentar", q: "Escuchar con el Corazón", a: "Escuchar es un acto de entrega total. Dejas de ser tú por un momento para entrar al mundo del otro. No escuchamos solo con los oídos, sino con toda la disposición de entender profundamente lo que el otro piensa, siente y anhela." },
+                    { m: "3. Evocar", q: "Nuestros Silencios", a: "En silencio nos miramos y nos entendemos perfectamente. Reconocemos que a veces el ruido del mundo o el celular nos distrae, pero decidimos que nuestra prioridad absoluta es siempre la voz y el pensamiento del otro sobre cualquier urgencia externa." },
+                    { m: "4. Profundizar", q: "Un Solo Estilo", a: "Él modo solucionador, yo modo mudo... pero ambos aprendiendo a amar con palabras y con silencios. Estamos sintonizando nuestra frecuencia interna para pensar, sentir y hablar siempre desde nuestra identidad como pareja sólida." },
+                    { m: "5. Generalizar", q: "Bienestar y Verdad", a: "No nos hacemos los locos ante las necesidades del otro por comodidad. Dialogar de verdad es nuestra regla de oro, porque sabemos que ocultar un pensamiento es alejar al otro. Somos transparencia, verdad y refugio mutuo constante." },
+                    { m: "6. Concluir", q: "Volver a Nosotros", a: "No necesitamos palabras perfectas, solo estar dispuestos a volver siempre al mismo lugar: el uno frente al otro con el corazón abierto. Ahí, en esa mirada compartida y sincera, es donde crece el matrimonio cada día." }
+                ]
+            },
+            {
+                id: 5, title: "Nuestro Equilibrio", icon: "anchor",
+                pages: [
+                    { m: "1. Disponer", q: "¿Qué nos da paz?", a: "Nos produce paz estar acostados y abrazarnos, sabiendo que nuestros pensamientos están en sintonía. Estar bien con el mundo depende de que nuestra relación sea un oasis de calma donde podamos renovar nuestras fuerzas cada noche con gratitud." },
+                    { m: "2. Presentar", q: "Origen de la Armonía", a: "Los conflictos nacen cuando dejamos de pedir con amor lo que necesitamos. Amar es descubrirse día a día y alinear lo que pensamos para que el camino de la vida sea suave, gratificante y sin resentimientos para ambos." },
+                    { m: "3. Evocar", q: "Dulces Deseos", a: "Nos hace falta más tiempo de calidad solo para nosotros... ¡y esos domingos de fresas con crema en Sibaté! Son los pequeños detalles pensados y disfrutados en pareja los que nutren nuestra complicidad compartida. 🍓🍦" },
+                    { m: "4. Profundizar", q: "Amor sobre Orgullo", a: "Ceder no es perder, es confianza absoluta en el otro. Decir 'Te amo más que a mi orgullo' es la base de nuestra estabilidad. Cambiamos el triunfo individual por el éxito de nuestra relación y nuestra paz conjunta permanente." },
+                    { m: "5. Generalizar", q: "Sinergia Mutua", a: "Mejoramos nuestros mapas de amor y nos dejamos influir por la sabiduría del otro. Crear trascendencia es el resultado de pensar siempre en el bienestar de los dos por encima de cualquier interés personal egoísta." },
+                    { m: "6. Concluir", q: "Esquema de Armonía", type: "pillar-flower" }
+                ]
+            },
+            {
+                id: 6, title: "Renovación Eterna", icon: "infinity",
+                pages: [
+                    { m: "1. Disponer", q: "Sintonía con Dios", a: "Iniciamos con la oración 'Alma de mi alma'. Al decir 'Hazme tan sólo conocer tu voluntad', sentimos que entregamos nuestro futuro común a Dios con absoluta confianza. Renovamos nuestra fe en el proyecto que Él soñó para nosotros." },
+                    { m: "1. Disponer", q: "Evaluación de Amor", a: "¿Cada cuanto evaluamos? Cada mes en nuestro 'día de pareja', alineamos nuestros pensamientos: ¿Qué nos hizo crecer? ¿Qué necesitamos sanar? Hacemos pequeños ajustes con ternura: dejar el celular en la cena, pedir perdón rápido." },
+                    { m: "2. Evocar", q: "Vuelo Compartido", a: "En la etapa del apoyo mutuo, entendemos que el primer enamoramiento nos dio las alas de la emoción, pero la decisión de pensar y actuar como pareja es lo que nos permite volar juntos ante cualquier viento fuerte o tempestad. 🎥" },
+                    { m: "3. Profundizar", q: "Evolución de Dos", a: "Eros floreció en Philia y ahora madura en Ágape. No es que el fuego se apague, es que se transforma en una luz constante, madura y protectora que ilumina cada uno de nuestros pensamientos y proyectos conjuntos para siempre." },
+                    { m: "3. Profundizar", q: "Ignacio Larrañaga", a: "'El amor nace de una mirada, es un momento de olvidarse de sí mismo para buscar al otro... Se consume en el olvido total de un gozo recíproco'. Siempre fieles y siempre dispuestos a volver el uno al otro con renovada ilusión." },
+                    { m: "4. Generalizar", q: "Trascendencia", a: "Obtuvimos 42 respuestas afirmativas en nuestro test de trascendencia. Esto confirma que nuestro amor no se queda en nosotros dos, sino que tiene el potencial de dar frutos externos y de impactar al mundo con testimonio." },
+                    { m: "4. Generalizar", q: "Compromiso de Luz", a: "Cada viernes encendemos una vela para agradecer una cosa vivida y sembrar un sueño juntos. Porque un pensamiento compartido con fe es una semilla que siempre da fruto abundante en nuestro hogar bendecido." },
+                    { m: "4. Generalizar", q: "Nuestra Carta", a: "'Hoy elijo amarte no porque seas perfecto, sino porque somos uno ante Dios'. Nuestra carta es el testimonio de que nuestra mente y nuestro corazón ahora laten al mismo ritmo, buscando siempre la trascendencia." },
+                    { m: "5. Concluir", q: "Camino del Amor", type: "evolution-path" },
+                    { m: "SÍNTESIS FINAL", q: "Pensar en Nosotros", type: "synthesis" }
+                ]
+            }
+        ];
+
+        let currentEnc = -1;
+        let currentPage = 0;
+
+        function toggleSidebar() {
+            const overlay = document.getElementById('sidebar-overlay');
+            const content = document.getElementById('sidebar-content');
+            if (overlay.classList.contains('hidden')) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => { overlay.classList.add('opacity-100'); content.classList.remove('-translate-x-full'); }, 10);
+            } else {
+                overlay.classList.remove('opacity-100'); content.classList.add('-translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function createDecorations() {
+            const symbols = ['💍', '👰‍♀️', '🤵‍♂️', '🥂', '⛪', '✨', '💖', '❤️', '🌹', '🕊️', '🍰'];
+            const layer = document.getElementById('decoration-layer');
+            setInterval(() => {
+                const d = document.createElement('div');
+                d.className = 'decoration'; d.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                d.style.left = Math.random() * 100 + 'vw';
+                d.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                d.style.animationDuration = (Math.random() * 5 + 10) + 's';
+                layer.appendChild(d);
+                setTimeout(() => d.remove(), 15000);
+            }, 1800);
+        }
+
+        function jumpToEncounter(idx) {
+            currentEnc = idx; currentPage = 0; render(); toggleSidebar();
+        }
+
+        function render() {
+            const container = document.getElementById('page-content');
+            const footer = document.getElementById('footer-nav');
+            
+            if (currentEnc === -1) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center p-6 lg:p-24 overflow-hidden relative">
+                        <div class="absolute -top-10 -right-10 text-stone-100 opacity-20"><i data-lucide="quote" style="width: 250px; height: 250px;"></i></div>
+                        <h3 class="text-stone-400 uppercase tracking-[0.5em] text-[10px] sm:text-[14px] font-bold mb-6 sm:mb-10">Sacramento del Matrimonio</h3>
+                        <h1 class="text-5xl lg:text-[10rem] font-black text-slate-800 mb-8 leading-tight italic playfair">Nuestra Alianza</h1>
+                        <div class="flex items-center gap-6 mb-12 scale-110 lg:scale-150">
+                            <i data-lucide="heart" class="text-rose-500 fill-rose-500 animate-pulse w-16 h-16 lg:w-24 lg:h-24"></i> 
+                        </div>
+                        <p class="text-stone-500 italic text-2xl max-w-2xl leading-relaxed font-light mx-auto handwritten-text text-center">"Nuestras mentes se hicieron una sola en el corazón de Dios para caminar siempre juntos."</p>
+                        <button onclick="nextPage()" class="mt-20 px-24 py-6 bg-stone-900 text-white rounded-full font-bold uppercase tracking-widest text-[14px] hover:bg-rose-600 transition-all shadow-2xl">Abrir Nuestro Libro</button>
+                    </div>`;
+            } else {
+                footer.classList.remove('hidden');
+                const encData = encounters[currentEnc];
+                const slide = encData.pages[currentPage];
+                let contentHtml = '';
+
+                if (slide.type === 'pillar-flower') {
+                    contentHtml = `
+                        <div class="pillar-grid">
+                            <div class="pillar-card p-escuchar"><span>Escuchar</span></div>
+                            <div class="pillar-card p-reconocimiento"><span>Reconocimiento</span></div>
+                            <div class="pillar-card p-ganar"><span>Ganar-Ganar</span></div>
+                            <div class="pillar-card p-confianza"><span>Confianza</span></div>
+                            <div class="pillar-core playfair italic">"Buscamos nuestro equilibrio. El conflicto no rompe, revela el amor"</div>
+                        </div>`;
+                } else if (slide.type === 'evolution-path') {
+                    const paths = [
+                        {n:"Eros",d:"Deseo sagrado",i:"flame",c:"bg-rose-50 border-rose-200 text-rose-600"},
+                        {n:"Philia",d:"Amistad profunda",i:"users",c:"bg-sky-50 border-sky-200 text-sky-600"},
+                        {n:"Ágape",d:"Amor donativo",i:"hand",c:"bg-emerald-50 border-emerald-200 text-emerald-600"},
+                        {n:"Fusión",d:"Compromiso total",i:"infinity",c:"bg-violet-50 border-violet-200 text-violet-600"},
+                        {n:"Trascendencia",d:"Dar fruto",i:"star",c:"bg-orange-50 border-orange-300 text-orange-700"}
+                    ];
+                    contentHtml = `<div class="w-full flex flex-col gap-2 sm:gap-4 max-w-xl mx-auto">
+                        ${paths.map(s => `
+                            <div class="flex items-center gap-4 sm:gap-10 p-3 sm:p-5 rounded-full border shadow-sm ${s.c}">
+                                <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-white flex items-center justify-center shrink-0 border-2 border-white shadow-inner"><i data-lucide="${s.i}" class="w-6 h-6"></i></div>
+                                <div class="text-left"><p class="font-black text-xl uppercase tracking-widest leading-none mb-1">${s.n}</p><p class="text-[10px] sm:text-xs opacity-70 italic font-bold">${s.d}</p></div>
+                            </div>`).join('')}</div>`;
+                } else if (slide.type === 'synthesis') {
+                    contentHtml = `
+                        <div class="max-w-6xl mx-auto py-2">
+                            <div class="p-8 sm:p-14 lg:p-24 bg-white/60 border-4 border-double border-rose-200 rounded-[3rem] relative shadow-inner overflow-hidden">
+                                <i data-lucide="quote" class="absolute -top-6 -left-6 text-rose-500/10" style="width: 150px; height: 150px;"></i>
+                                <div class="handwritten-text text-slate-700 italic relative z-10 leading-relaxed text-center" style="font-size: clamp(1.4rem, 4vh, 3.2rem);">
+                                    <p>Hoy cerramos este registro con la certeza de que nuestras mentes se hicieron una sola en el camino bendecido por Dios.</p>
+                                    <p>Aprendimos que <strong>pensar en pareja</strong> es la fuerza de nuestra <strong>trenza de tres hilos</strong>. Cada pensamiento sobre el mañana, cada deseo de un domingo de fresas en Sibaté y cada oración de los viernes, nace hoy de un 'nosotros' sólido y real.</p>
+                                    <p>Escuchamos con el alma y volviendo siempre al abrazo, sabiendo que en el corazón de Dios, ya somos un solo proyecto de vida que dará frutos eternos.</p>
+                                    <p class="text-rose-600 font-black pt-12 text-center text-3xl lg:text-6xl border-t border-rose-50">"Te amo más que a mi orgullo, hoy y para siempre."</p>
+                                </div>
+                            </div>
+                        </div>`;
+                } else {
+                    contentHtml = `<div class="max-w-7xl mx-auto px-6 lg:px-10"><p class="handwritten-text">"${slide.a}"</p></div>`;
+                }
+
+                container.innerHTML = `
+                    <header class="p-6 lg:px-20 flex justify-between items-end bg-white/10 border-b border-stone-50">
+                        <div class="max-w-[75%]">
+                            <span class="text-[11px] font-black text-rose-400 uppercase tracking-[0.4em]">${encData.title}</span>
+                            <h2 class="text-2xl lg:text-6xl font-bold text-stone-800 italic mt-1 playfair truncate">${slide.m}</h2>
+                        </div>
+                        <div class="text-stone-300 font-bold text-[11px] uppercase tracking-widest pb-1 border-b border-stone-200">
+                            Pág ${currentPage + 1}/${encData.pages.length}
+                        </div>
+                    </header>
+                    <div class="flex-grow flex flex-col p-8 sm:p-12 lg:p-32 overflow-y-auto custom-scroll relative">
+                        ${slide.q ? `<span class="text-[12px] sm:text-[18px] uppercase font-black tracking-[0.4em] text-rose-300 italic border-b border-rose-100/50 pb-2 mb-10 inline-block">${slide.q}</span>` : ''}
+                        ${contentHtml}
+                    </div>`;
+                
+                const dots = document.getElementById('page-dots');
+                dots.innerHTML = encData.pages.map((_, i) => `<div class="h-2 rounded-full transition-all duration-700 ${currentPage === i ? 'w-24 bg-rose-500 shadow-[0_0_20px_rgba(225,29,72,0.5)]' : 'w-3 bg-stone-700'}"></div>`).join('');
+                document.getElementById('next-label').innerText = currentPage === encData.pages.length - 1 ? 'Sig. Encuentro' : 'Siguiente';
+            }
+            lucide.createIcons();
+        }
+
+        function nextPage() {
+            if (currentEnc === -1) { currentEnc = 0; currentPage = 0; }
+            else if (currentPage < encounters[currentEnc].pages.length - 1) { currentPage++; }
+            else if (currentEnc < encounters.length - 1) { currentEnc++; currentPage = 0; }
+            render();
+        }
+
+        function prevPage() {
+            if (currentPage > 0) { currentPage--; }
+            else if (currentEnc > 0) { currentEnc--; currentPage = encounters[currentEnc].pages.length - 1; }
+            else { currentEnc = -1; }
+            render();
+        }
+
+        window.onload = () => {
+            const list = document.getElementById('encounter-list');
+            encounters.forEach((e, idx) => {
+                list.innerHTML += `<button onclick="jumpToEncounter(${idx})" class="w-full text-left p-6 rounded-2xl flex items-center gap-5 transition-all border border-transparent hover:bg-slate-50 text-slate-500">
+                    <i data-lucide="${e.icon}" class="w-8 h-8"></i> <span>Encuentro ${e.id}: ${e.title}</span></button>`;
+            });
+            createDecorations(); render();
+        };
+    </script>
+</body>
+</html>
